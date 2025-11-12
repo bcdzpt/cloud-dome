@@ -1,0 +1,18 @@
+spring:
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            #默认的feign配置，下面的是指定服务的配置，日志，连接超时时间，读取超时的时间等等
+            logger-level: full
+            connect-timeout: 5000
+            read-timeout: 5000
+          services-product:
+            logger-level: full
+            connect-timeout: 3000
+            read-timeout: 5000
+
+feign:
+  sentinel:
+    enabled: true

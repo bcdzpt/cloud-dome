@@ -1,0 +1,55 @@
+server:
+  port: 8000
+spring:
+  profiles:
+    active: dev
+    include: feign
+  application:
+    name: services-order
+  cloud:
+    nacos:
+      server-addr: 127.0.0.1:8848
+      config:
+        import-check:
+          enabled: false
+          #这个是设置默认的环境，如果之前的都不选，则会自动轩public
+        namespace: ${spring.profiles.active:public}
+    sentinel:
+      transport:
+        dashboard: localhost:8080
+      eager: true
+      web-context-unify: false
+
+#开启openfeign的日志功能，搭配一个方法使用，放在配置类中
+logging:
+  level:
+    com.atguigu.order.feign: debug
+
+---
+spring:
+  config:
+    import:
+      - nacos:common.properties?group=order
+      - nacos:database.properties?group=order
+    activate:
+      on-profile: dev
+
+---
+spring:
+  config:
+    import:
+      - nacos:common.properties?group=order
+      - nacos:database.properties?group=order
+      - nacos:haha.properties?group=order
+    activate:
+      on-profile: test
+
+---
+spring:
+  config:
+    import:
+      - nacos:common.properties?group=order
+      - nacos:database.properties?group=order
+      - nacos:hehe.properties?group=order
+    activate:
+      on-profile: prod
